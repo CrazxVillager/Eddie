@@ -1,7 +1,11 @@
-<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Stylized E -->
+  <path d="M160 140 H340 
+           M160 256 H300 
+           M160 372 H340" stroke="#0066ff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"></path>
 
- <g>
-  <title>Layer 1</title>
-  <text transform="matrix(30.4364, 0, 0, 36.1975, -5006.45, -6955.61)" xml:space="preserve" text-anchor="start" font-family="'Arimo'" font-size="24" id="svg_6" y="208.70223" x="166.31628" stroke-width="0" stroke="#007fff" fill="#007fff">E</text>
- </g>
+  <!-- Subtle glow -->
+  <path d="M160 140 H340 
+           M160 256 H300 
+           M160 372 H340" stroke="#0066ff" stroke-opacity="0.2" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
