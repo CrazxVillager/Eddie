@@ -1,4 +1,5 @@
 import os
+import sys
 
 from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtGui import QAction, QIcon, QPixmap, QPainter, QColor
@@ -63,7 +64,11 @@ def create_header(title_label, parent, on_new_chat, on_delete_chat, on_tutorial,
 
     icon_label = QLabel()
     icon_label.setFixedSize(28, 28)
-    icon_pixmap = QPixmap(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "AppIcon.svg"))
+    if hasattr(sys, '_MEIPASS'):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    icon_pixmap = QPixmap(os.path.join(base_path, "AppIcon.svg"))
     icon_label.setPixmap(icon_pixmap.scaled(28, 28, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
 
     title_label.setStyleSheet(

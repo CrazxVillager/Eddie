@@ -1,4 +1,5 @@
 import os
+import sys
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPixmap
@@ -32,7 +33,11 @@ def create_start_screen_widget():
 
     logo = QLabel()
     logo.setFixedSize(56, 56)
-    icon_pixmap = QPixmap(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "AppIcon.svg"))
+    if hasattr(sys, '_MEIPASS'):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    icon_pixmap = QPixmap(os.path.join(base_path, "AppIcon.svg"))
     logo.setPixmap(icon_pixmap.scaled(56, 56, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
     content_layout.addWidget(logo, alignment=Qt.AlignmentFlag.AlignCenter)
 
