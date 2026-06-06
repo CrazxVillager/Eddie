@@ -1,4 +1,7 @@
+import os
+
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import QFrame, QLabel, QVBoxLayout, QWidget, QSizePolicy
 
 
@@ -29,15 +32,8 @@ def create_start_screen_widget():
 
     logo = QLabel()
     logo.setFixedSize(56, 56)
-    logo.setStyleSheet("""
-        background-color: #3B82F6;
-        border-radius: 14px;
-        color: white;
-        font-size: 24px;
-        font-weight: bold;
-    """)
-    logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    logo.setText("E")
+    icon_pixmap = QPixmap(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "AppIcon.svg"))
+    logo.setPixmap(icon_pixmap.scaled(56, 56, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
     content_layout.addWidget(logo, alignment=Qt.AlignmentFlag.AlignCenter)
 
     greeting_label = QLabel("Hello, I'm Eddie")

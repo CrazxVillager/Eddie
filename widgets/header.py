@@ -1,3 +1,5 @@
+import os
+
 from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtGui import QAction, QIcon, QPixmap, QPainter, QColor
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QMenu
@@ -61,15 +63,8 @@ def create_header(title_label, parent, on_new_chat, on_delete_chat, on_tutorial,
 
     icon_label = QLabel()
     icon_label.setFixedSize(28, 28)
-    icon_label.setStyleSheet("""
-        background-color: #3B82F6;
-        border-radius: 8px;
-        color: white;
-        font-size: 14px;
-        font-weight: bold;
-    """)
-    icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    icon_label.setText("E")
+    icon_pixmap = QPixmap(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "AppIcon.svg"))
+    icon_label.setPixmap(icon_pixmap.scaled(28, 28, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
 
     title_label.setStyleSheet(
         f"color: {t['text']}; font-size: 14px; font-weight: 600; font-family: 'Segoe UI';"
